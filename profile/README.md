@@ -1,14 +1,16 @@
 # tik-choco-lab
 
-**MistLib** — peer-to-peer messaging, shared storage and media for browsers and native apps, without a dedicated game or signaling server.
+**MistLib — a peer-to-peer library for browsers and native apps** (npm [`@tik-choco/mistlib`](https://www.npmjs.com/package/@tik-choco/mistlib)). Send messages, share storage and stream media between peers, without a dedicated game or signaling server.
 
 English · [日本語](#日本語) · [简体中文](#简体中文)
 
-## Try it in 5 minutes
+## Start here
 
-1. **Connect two browser tabs** — follow the [five-minute tutorial](https://github.com/tik-choco-lab/mistlib/blob/develop/README.md#five-minute-tutorial): save one `index.html`, serve it with `python3 -m http.server`, and send `hello` between two tabs or devices.
-2. **Run the samples** — clone [mistlib-examples](https://github.com/tik-choco-lab/mistlib-examples#for-developers-run-the-demos-locally) and open the text-message tutorial, 3D, media and shared board game demos locally.
-3. **Install** — `npm install --save-exact @tik-choco/mistlib@0.7.3` (stable). The tutorial and samples pin the beta `0.8.0-beta.6`. Every peer must run the same version. See [Install](https://github.com/tik-choco-lab/mistlib/blob/develop/README.md#install).
+- **Website** — [tik-choco-lab.github.io/mistlib](https://tik-choco-lab.github.io/mistlib/): what MistLib does and what you can build with it.
+- **Quick start** — the [mistlib README](https://github.com/tik-choco-lab/mistlib/blob/develop/README.md#quick-start): pick your path, then try the [five-minute tutorial](https://github.com/tik-choco-lab/mistlib/blob/develop/README.md#five-minute-tutorial) to send `hello` between two browser tabs.
+- **Samples and wrappers** — [mistlib-examples](https://github.com/tik-choco-lab/mistlib-examples#for-developers-run-the-demos-locally): text messaging, 3D, media and board game demos, plus Python / Web / Unity wrappers.
+
+Install: `npm install --save-exact @tik-choco/mistlib@0.7.3` (stable; the tutorial and samples pin the beta `0.8.0-beta.6`). Every peer must run the same version. See [Install](https://github.com/tik-choco-lab/mistlib/blob/develop/README.md#install).
 
 ## Which repository should I use?
 
@@ -20,33 +22,39 @@ English · [日本語](#日本語) · [简体中文](#简体中文)
 | A Python tool, or you want runnable samples | [**mistlib-examples**](https://github.com/tik-choco-lab/mistlib-examples) | Python / Web / Unity wrappers and demos |
 | A browser app whose functions an AI agent can call through mistl | [**mistlib-mcp**](https://github.com/tik-choco-lab/mistlib-mcp) | TypeScript SDK for MCP tools |
 
-Product overview: [tik-choco-lab.github.io/mistlib](https://tik-choco-lab.github.io/mistlib/) · Questions and bug reports: [mistlib issues](https://github.com/tik-choco-lab/mistlib/issues)
-
-> **MistNet or MistLib?** [MistNet](https://github.com/tik-choco-lab/mistnet) is the earlier Unity-only (C#) library that needs a signaling server for the first connection. For new projects, use MistLib — it runs in browsers, native apps and Unity, and finds peers through Nostr relays. Keep MistNet only for existing MistNet projects.
+Questions and bug reports: [mistlib issues](https://github.com/tik-choco-lab/mistlib/issues)
 
 ## Built with MistLib
 
 Browser apps that share state peer-to-peer with MistLib, such as [TC Town](https://tik-choco.github.io/tc-town/), [TC Chat](https://tik-choco.github.io/tc-chat/) and [TC Storage](https://tik-choco.github.io/tc-storage/). Browse them all from [TC Home](https://tik-choco.github.io/tc-home/).
 
-[零界オンライン Rinkai Online](https://tik-choco.github.io/tc-website/) is a game built with the earlier MistNet.
+## Earlier Unity library: MistNet
+
+[MistNet](https://github.com/tik-choco-lab/mistnet) is our earlier Unity-only (C#) library. It needs a signaling server for the first connection. [零界オンライン Rinkai Online](https://tik-choco.github.io/tc-website/) is a game built with it. For new projects, use MistLib — it runs in browsers, native apps and Unity, and finds peers through Nostr relays. Keep MistNet only for existing MistNet projects.
 
 ## 日本語
 
-**MistLib** は、ブラウザとネイティブアプリ向けの P2P 通信ライブラリです。専用のゲームサーバーやシグナリングサーバーなしで、メッセージ、共有ストレージ、音声・映像をやり取りできます。
+**MistLib — ブラウザとネイティブアプリ向けの P2P ライブラリ**（npm [`@tik-choco/mistlib`](https://www.npmjs.com/package/@tik-choco/mistlib)）です。専用のゲームサーバーやシグナリングサーバーなしで、メッセージ、共有ストレージ、音声・映像をやり取りできます。
 
-- **まず試す**: [5分チュートリアル](https://github.com/tik-choco-lab/mistlib/blob/develop/README.ja.md#5-分チュートリアル)で、2つのタブ（または2台の端末）の間でメッセージを送ります。
-- **サンプル**: [mistlib-examples](https://github.com/tik-choco-lab/mistlib-examples/blob/main/README.ja.md) をローカルで動かすと、テキストチャット、3D、メディア、ボードゲームのデモを試せます。
-- **選び方**: ブラウザやネイティブアプリなら [mistlib](https://github.com/tik-choco-lab/mistlib)、Unity 6 なら [mistlib-unity](https://github.com/tik-choco-lab/mistlib-unity)（試験版）、Python なら [mistlib-examples](https://github.com/tik-choco-lab/mistlib-examples) のラッパーを使います。
-- **MistNet との違い**: [MistNet](https://github.com/tik-choco-lab/mistnet) は Unity 専用（C#）の旧世代ライブラリです。新しく始める場合は MistLib を使ってください。
+- **サイト**: [tik-choco-lab.github.io/mistlib](https://tik-choco-lab.github.io/mistlib/) で、できることと作れるものを紹介しています。
+- **すぐ試す**: [mistlib の README](https://github.com/tik-choco-lab/mistlib/blob/develop/README.ja.md#すぐ試す) で入口を選び、[5 分チュートリアル](https://github.com/tik-choco-lab/mistlib/blob/develop/README.ja.md#5-分チュートリアル)で 2 つのタブ（または 2 台の端末）の間でメッセージを送ります。
+- **サンプルとラッパー**: [mistlib-examples](https://github.com/tik-choco-lab/mistlib-examples/blob/main/README.ja.md) をローカルで動かすと、テキストチャット、3D、メディア、ボードゲームのデモを試せます。Python / Web / Unity のラッパーもあります。
+
+選び方：ブラウザやネイティブアプリなら [mistlib](https://github.com/tik-choco-lab/mistlib)、Unity 6 なら [mistlib-unity](https://github.com/tik-choco-lab/mistlib-unity)（試験版）、Python なら [mistlib-examples](https://github.com/tik-choco-lab/mistlib-examples) のラッパーを使います。
+
+**以前の Unity 向けライブラリ**：[MistNet](https://github.com/tik-choco-lab/mistnet) は Unity 専用（C#）の旧世代ライブラリで、[零界オンライン](https://tik-choco.github.io/tc-website/)はこれで作られています。新しく始める場合は MistLib を使ってください。
 
 ## 简体中文
 
-**MistLib** 是面向浏览器和原生应用的 P2P 通信库，无需专用的游戏服务器或信令服务器，即可收发消息、共享存储和传输音视频。
+**MistLib —— 面向浏览器和原生应用的 P2P 库**（npm [`@tik-choco/mistlib`](https://www.npmjs.com/package/@tik-choco/mistlib)）。无需专用的游戏服务器或信令服务器，即可收发消息、共享存储和传输音视频。
 
-- **快速体验**：按照 [5 分钟教程](https://github.com/tik-choco-lab/mistlib/blob/develop/README.zh.md#五分钟教程)，在两个标签页（或两台设备）之间发送消息。
-- **示例**：在本地运行 [mistlib-examples](https://github.com/tik-choco-lab/mistlib-examples/blob/main/README.zh-CN.md)，体验文字聊天、3D、媒体和棋盘游戏演示。
-- **如何选择**：浏览器或原生应用使用 [mistlib](https://github.com/tik-choco-lab/mistlib)；Unity 6 使用 [mistlib-unity](https://github.com/tik-choco-lab/mistlib-unity)（实验版）；Python 使用 [mistlib-examples](https://github.com/tik-choco-lab/mistlib-examples) 中的封装。
-- **与 MistNet 的区别**：[MistNet](https://github.com/tik-choco-lab/mistnet) 是仅支持 Unity（C#）的上一代库。新项目请使用 MistLib。
+- **网站**：[tik-choco-lab.github.io/mistlib](https://tik-choco-lab.github.io/mistlib/) 介绍 MistLib 的功能和可以构建的应用。
+- **快速试用**：在 [mistlib 的 README](https://github.com/tik-choco-lab/mistlib/blob/develop/README.zh.md#快速试用) 中选择入口，然后按照 [五分钟教程](https://github.com/tik-choco-lab/mistlib/blob/develop/README.zh.md#五分钟教程)，在两个标签页（或两台设备）之间发送消息。
+- **示例和封装**：在本地运行 [mistlib-examples](https://github.com/tik-choco-lab/mistlib-examples/blob/main/README.zh-CN.md)，体验文字聊天、3D、媒体和棋盘游戏演示；其中还包含 Python / Web / Unity 封装。
+
+如何选择：浏览器或原生应用使用 [mistlib](https://github.com/tik-choco-lab/mistlib)；Unity 6 使用 [mistlib-unity](https://github.com/tik-choco-lab/mistlib-unity)（实验版）；Python 使用 [mistlib-examples](https://github.com/tik-choco-lab/mistlib-examples) 中的封装。
+
+**上一代 Unity 库**：[MistNet](https://github.com/tik-choco-lab/mistnet) 是仅支持 Unity（C#）的上一代库，[零界 Online](https://tik-choco.github.io/tc-website/) 就是用它制作的。新项目请使用 MistLib。
 
 ## Vision / 目指すもの
 
