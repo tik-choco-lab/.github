@@ -1,40 +1,75 @@
-# 分散型メタバースProject
+# tik-choco-lab
 
-本プロジェクトの目的は、メタバースに必要なプロトコルを確立し、相互運用性を向上させることである。
+**MistLib** — peer-to-peer messaging, shared storage and media for browsers and native apps, without a dedicated game or signaling server.
 
-中央集権的な課題である単一障害点のリスクや、運用費用の捻出に依存するビジネスモデルから脱却し、
-メタバースをより持続可能にするため、分散型ネットワークを採用する。
+English · [日本語](#日本語) · [简体中文](#简体中文)
 
-ユーザーは裏で動いているP2P技術を意識することなく、自動的に最適化されたシステムを利用できるようにする。
-また、多くのメタバースプラットフォームが乱立する現状において、
-統一的なプロトコルの確立を通じて相互運用性を促進する。
+## Try it in 5 minutes
 
-# 採用サービス
-[零界オンライン Rinkai Online](https://tik-choco.github.io/tc-website/)
+1. **Connect two browser tabs** — follow the [five-minute tutorial](https://github.com/tik-choco-lab/mistlib/blob/develop/README.md#five-minute-tutorial): save one `index.html`, serve it with `python3 -m http.server`, and send `hello` between two tabs or devices.
+2. **Run the samples** — clone [mistlib-examples](https://github.com/tik-choco-lab/mistlib-examples#for-developers-run-the-demos-locally) and open the text-message tutorial, 3D, media and shared board game demos locally.
+3. **Install** — `npm install --save-exact @tik-choco/mistlib@0.7.3` (stable). The tutorial and samples pin the beta `0.8.0-beta.6`. Every peer must run the same version. See [Install](https://github.com/tik-choco-lab/mistlib/blob/develop/README.md#install).
 
-分散型ネットワークライブラリ[MistNet](https://github.com/tik-choco-lab/mistnet)を用いて作られたゲームです。
+## Which repository should I use?
 
-# 分散型元宇宙项目
-本项目的目的是确立元宇宙所需的协议，并通过提高互操作性来实现这一目标。
+| You are building… | Use | Notes |
+| --- | --- | --- |
+| A browser app (JavaScript / TypeScript) | [**mistlib**](https://github.com/tik-choco-lab/mistlib) (`@tik-choco/mistlib` on npm) | Start here. WebAssembly build, Nostr-based discovery |
+| A native or desktop app (Rust, C ABI) | [**mistlib**](https://github.com/tik-choco-lab/mistlib/releases/latest) native builds | Linux / Windows / macOS (Apple silicon) |
+| A Unity 6 app | [**mistlib-unity**](https://github.com/tik-choco-lab/mistlib-unity) | Experimental UPM package (bundles engine 0.7.1). To connect with the 0.8 beta tutorial, use the Unity wrapper in mistlib-examples |
+| A Python tool, or you want runnable samples | [**mistlib-examples**](https://github.com/tik-choco-lab/mistlib-examples) | Python / Web / Unity wrappers and demos |
+| A browser app whose functions an AI agent can call through mistl | [**mistlib-mcp**](https://github.com/tik-choco-lab/mistlib-mcp) | TypeScript SDK for MCP tools |
 
-为了实现可持续的元宇宙，我们旨在采用分散型网络，摆脱集中式系统带来的单点故障风险和依赖运营费用的商业模式。
+Product overview: [tik-choco-lab.github.io/mistlib](https://tik-choco-lab.github.io/mistlib/) · Questions and bug reports: [mistlib issues](https://github.com/tik-choco-lab/mistlib/issues)
 
-用户在使用系统时无需意识到后台运行的P2P技术，系统将自动进行优化，提供最佳体验。
-同时，在目前众多元宇宙平台并存的情况下，我们也致力于通过确立统一的协议来促进互操作性。
+> **MistNet or MistLib?** [MistNet](https://github.com/tik-choco-lab/mistnet) is the earlier Unity-only (C#) library that needs a signaling server for the first connection. For new projects, use MistLib — it runs in browsers, native apps and Unity, and finds peers through Nostr relays. Keep MistNet only for existing MistNet projects.
 
-# Why is a distributed network required?
-## Centralized metaverse platforms are difficult to sustain
+## Built with MistLib
+
+Browser apps that share state peer-to-peer with MistLib, such as [TC Town](https://tik-choco.github.io/tc-town/), [TC Chat](https://tik-choco.github.io/tc-chat/) and [TC Storage](https://tik-choco.github.io/tc-storage/). Browse them all from [TC Home](https://tik-choco.github.io/tc-home/).
+
+[零界オンライン Rinkai Online](https://tik-choco.github.io/tc-website/) is a game built with the earlier MistNet.
+
+## 日本語
+
+**MistLib** は、ブラウザとネイティブアプリ向けの P2P 通信ライブラリです。専用のゲームサーバーやシグナリングサーバーなしで、メッセージ、共有ストレージ、音声・映像をやり取りできます。
+
+- **まず試す**: [5分チュートリアル](https://github.com/tik-choco-lab/mistlib/blob/develop/README.ja.md#5-分チュートリアル)で、2つのタブ（または2台の端末）の間でメッセージを送ります。
+- **サンプル**: [mistlib-examples](https://github.com/tik-choco-lab/mistlib-examples/blob/main/README.ja.md) をローカルで動かすと、テキストチャット、3D、メディア、ボードゲームのデモを試せます。
+- **選び方**: ブラウザやネイティブアプリなら [mistlib](https://github.com/tik-choco-lab/mistlib)、Unity 6 なら [mistlib-unity](https://github.com/tik-choco-lab/mistlib-unity)（試験版）、Python なら [mistlib-examples](https://github.com/tik-choco-lab/mistlib-examples) のラッパーを使います。
+- **MistNet との違い**: [MistNet](https://github.com/tik-choco-lab/mistnet) は Unity 専用（C#）の旧世代ライブラリです。新しく始める場合は MistLib を使ってください。
+
+## 简体中文
+
+**MistLib** 是面向浏览器和原生应用的 P2P 通信库，无需专用的游戏服务器或信令服务器，即可收发消息、共享存储和传输音视频。
+
+- **快速体验**：按照 [5 分钟教程](https://github.com/tik-choco-lab/mistlib/blob/develop/README.zh.md#五分钟教程)，在两个标签页（或两台设备）之间发送消息。
+- **示例**：在本地运行 [mistlib-examples](https://github.com/tik-choco-lab/mistlib-examples/blob/main/README.zh-CN.md)，体验文字聊天、3D、媒体和棋盘游戏演示。
+- **如何选择**：浏览器或原生应用使用 [mistlib](https://github.com/tik-choco-lab/mistlib)；Unity 6 使用 [mistlib-unity](https://github.com/tik-choco-lab/mistlib-unity)（实验版）；Python 使用 [mistlib-examples](https://github.com/tik-choco-lab/mistlib-examples) 中的封装。
+- **与 MistNet 的区别**：[MistNet](https://github.com/tik-choco-lab/mistnet) 是仅支持 Unity（C#）的上一代库。新项目请使用 MistLib。
+
+## Vision / 目指すもの
+
+We build the protocols a metaverse needs as open, decentralized networks, so that shared spaces do not depend on a single operator, and so that different platforms can interoperate.
+
+メタバースに必要なプロトコルを分散型ネットワークとして確立し、単一の運営者に依存せず、異なるプラットフォーム間で相互運用できるようにすることを目指しています。
+
+<details>
+<summary>Why a distributed network? / Architecture</summary>
+
+## Why is a distributed network required?
+### Centralized metaverse platforms are difficult to sustain
 - Service rules can suddenly change; the service could be terminated by the organization
 - High operational costs of cloud-based systems
 - Business model dependency
 
-## Toward Interoperability of Metaverse Real-Time Communication
+### Toward Interoperability of Metaverse Real-Time Communication
 **“Rough Consensus and Running Code”** is important and represents a history of internet standardization. 
 It has been a key principle to realize interoperability. 
 However, there are still few distributed network libraries which specialize in the metaverse and reach a high level of such interoperability.
 To promote development, network libraries that anyone can easily use are an important option.
 
-# Architecture
+## Architecture
 
 The metaverse consists of two layers:
 
@@ -45,55 +80,58 @@ The metaverse consists of two layers:
    - WebRTC: Web Real-Time Communication (WebRTC) is utilized for the realtime layer of the metaverse. It enables communication and synchronization between users in the virtual environment.
    - Sync Object: Within the metaverse, objects can be synchronized in terms of their location and variables, allowing for interactions between users.
 
-## Content Layer
+### Content Layer
 ![image](https://github.com/user-attachments/assets/93f811d8-f2b6-4af2-a3ce-76ff0886339f)
 
-## MetaData
+### MetaData
 ![image](https://github.com/user-attachments/assets/c8aca6b4-2e33-4cf5-b92f-d47c5045d669)
 
-## Realtime Layer
+### Realtime Layer
 Requirements for Real-Time Communication in the Metaverse
 ![image](https://github.com/user-attachments/assets/23e30b55-9839-47ba-80d9-f51a96b03218)
 
 
-## WebRTC enables easier connections between different platforms
+### WebRTC enables easier connections between different platforms
 ![image](https://github.com/user-attachments/assets/30c3ea8b-f949-4a01-96d1-53ed5b9c261f)
 
 
-## Overlay Network and Distributed Signaling
+### Overlay Network and Distributed Signaling
 - The message is sent directly or via other nodes
 - With a decade of WebRTC, stable and reliable P2P connections are possible
 
 ![image](https://github.com/user-attachments/assets/33373ed1-01f0-44ea-a361-f0c0b6525d9e)
 
-## Optimized using User Location in Virtual World
+### Optimized using User Location in Virtual World
 Exchange routing tables and user location with other nodes 
 
 ![image](https://github.com/user-attachments/assets/38252722-adfa-4156-a11f-59b05c2c3dbc)
 
-## Secure P2P Authentication with Public Key Cryptography
+### Secure P2P Authentication with Public Key Cryptography
 
 - A user's public key also represents their user ID
 - A message signed with a private key can be verified by the recipient using the public key, ensuring the identity of the sender
 
 ![image](https://github.com/user-attachments/assets/b51cca22-b1e0-4875-b063-38a82b97511a)
 
+</details>
 
-# 歴史 History
-## 2022年 5月 miniverse
+<details>
+<summary>歴史 History — miniverse → fogverse → MistNet → MistLib</summary>
+
+### 2022年 5月 miniverse
 - https://github.com/tik-choco-lab/miniverse
 - 大学のオープンキャンパスで使用することを想定して作成したメタバース
 - クライアントサーバー型であるが、だれでもサーバーを立てて実行できることから、ある種の分散型メタバースともいえるのでは？
 - ワールド内のObject等は手打ちで指定する　アバターはVRMが使用できる
-## 2022年 10月 location-sync
+### 2022年 10月 location-sync
 - https://github.com/tik-choco-lab/location-sync
 - ピュア型P2Pで仮想空間内のユーザー座標に基づいて、接続先を最適化するアルゴリズムの開発を行った。
 - P2Pでの座標同期のシミュレーションプログラムである
 - バーチャル学会で発表 https://doi.org/10.57460/vconf.2022.0_101
-## 2022年 11月 decentralized-metaverse-unity
+### 2022年 11月 decentralized-metaverse-unity
 - https://github.com/tik-choco-lab/decentralized-metaverse-unity
 - miniverseをベースとして分散型に改造することを目指していたたProjectだが、一から作り直した方が早いと考え、途中でfogverseとして作ることにした
-## 2023年 1月 fogverse
+### 2023年 1月 fogverse
 
 - https://github.com/tik-choco-lab/fogverse
 - WebRTCを導入し、P2Pでのリアルタイム通信を実現
@@ -106,7 +144,7 @@ Exchange routing tables and user location with other nodes
 ![image](https://github.com/user-attachments/assets/e7f57458-69fb-4576-895e-de527c6540cb)
 
 
-## 2024年 2月 MistNet
+### 2024年 2月 MistNet
 - https://github.com/tik-choco-lab/mistnet
 - Network library for the Metaverse and other network applications
 - Focus on real-time communication
@@ -114,11 +152,13 @@ Exchange routing tables and user location with other nodes
 - fogverseにあったリアルタイム通信を分離させ、より広範囲のプロジェクトで適用可能にした。
 - WebRTCを導入し、接続先最適化アルゴリズムを新たに導入している
 
-## 2024年 6月 wuyu-protocol
-- https://github.com/tik-choco-lab/wuyu-protocol
+### 2024年 6月 wuyu-protocol
+- リポジトリは現在公開されていない
 - fogverseにあったコンテンツ管理を分離することを当初目指していたが、後々、相互運用性を向上させることの重要性に気づき開発を中断
 
-## 2024年 6月 mistlib ←今ここ
+### 2024年 6月 mistlib（現行）
 - https://github.com/tik-choco-lab/mistlib
 - 相互運用性を向上させることを目的として、Unityからの脱却を行った
 - サーバー不要でのリアルタイム通信とコンテンツ管理を提供する
+
+</details>
