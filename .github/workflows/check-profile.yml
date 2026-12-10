@@ -1,0 +1,40 @@
+# Keeps the organization profile in step with what is published.
+# Runs on every change and weekly, so a new npm release or a moved page shows up as a failed run.
+name: Check profile
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+  schedule:
+    - cron: "0 0 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  versions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/check-profile.mjs
+
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress --max-retries 3 --accept 200,429
+            --exclude '^https://doi\.org/'
+            --exclude '^https://github\.com/user-attachments/'
+            --exclude '^https://www\.npmjs\.com/'
+            README.md profile/README.md
+          fail: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -28,6 +28,41 @@ Versions: the tutorial, demos and samples use the beta engine `0.8.0-beta.6`; th
 
 Questions and bug reports: [mistlib issues](https://github.com/tik-choco-lab/mistlib/issues)
 
+## How the projects fit together
+
+Everything runs on the MistLib engine. Browser apps reach it through the Web wrapper or mistseed; the [MISTL](https://github.com/tik-choco/mistl) daemon embeds the native build. Repositories in [tik-choco](https://github.com/tik-choco) are listed with their owner.
+
+| Project | Role | Depends on | Use it to | Distribution |
+| --- | --- | --- | --- | --- |
+| [mistlib](https://github.com/tik-choco-lab/mistlib) | P2P engine (Rust → Wasm and C ABI) | Nostr relays for discovery; WebRTC, or ICE+QUIC between native peers | Connect peers, send messages, share content-addressed storage and media | npm `@tik-choco/mistlib`, [releases](https://github.com/tik-choco-lab/mistlib/releases) |
+| [mistlib-examples](https://github.com/tik-choco-lab/mistlib-examples) | Wrappers (Web, Python, Unity), the hosted tutorial and demos | mistlib (pinned engine version) | Start a browser game or app, or connect Unity to a browser | npm `@tik-choco/mistlib-web` |
+| [mistlib-unity](https://github.com/tik-choco-lab/mistlib-unity) | Experimental Unity Package Manager package | mistlib `0.7.1` (bundled) | Unity-only projects | UPM Git URL |
+| [tik-choco/mistseed](https://github.com/tik-choco/mistseed) | Headless foundation for browser apps: one shared node per page, DID identity, peer proofs | `@tik-choco/mistlib-web` | Build apps that share identity and discovery with other tik-choco apps | npm `@tik-choco/mistseed` |
+| [mistlib-mcp](https://github.com/tik-choco-lab/mistlib-mcp) | SDK that publishes a browser app's functions as MCP tools | A transport you pass in, usually mistseed; pairs with MISTL | Let AI agents call your browser app through MISTL | npm `@tik-choco/mistlib-mcp` |
+| [tik-choco/mistl](https://github.com/tik-choco/mistl) | Daemon with CLI, dashboard and MCP gateway | mistlib (native) | Keep identity, files, tunnels and AI models available to peers; connect an MCP client to paired browser apps | [releases](https://github.com/tik-choco/mistl/releases) |
+| [mistai](https://github.com/tik-choco-lab/mistai) | Shared model connections and P2P AI rooms (chat, TTS, STT) | A transport you inject; follows mistlib event codes | Share LLMs between apps and peers | npm `@tik-choco/mistai` |
+| [mistvault](https://github.com/tik-choco-lab/mistvault) | Browser-encrypted distributed vault client | The `tc-escrow v1` protocol served by MISTL | Back up encrypted app data to peers | npm `@tik-choco/mistvault` |
+| [mistsign](https://github.com/tik-choco-lab/mistsign) | Signatures, trust evaluation, multi-party agreements | mistseed signer types (`did:key`, Ed25519) | Sign and verify files and data in web apps | npm `@tik-choco/mistsign` |
+| [protocol](https://github.com/tik-choco-lab/protocol) | Shared data contracts between apps ([site](https://tik-choco-lab.github.io/protocol/)) | — | Check storage keys and message formats before reading another app's data | Specification only |
+| [mistnet](https://github.com/tik-choco-lab/mistnet) | Earlier Unity-only library (needs a signaling server) | — | Maintain existing MistNet projects only | Unity package |
+
+Everything is pre-1.0 (0.x) and may change between releases. The current version of each npm package is whatever `npm view @tik-choco/<name> dist-tags` reports. Only the mistlib engine versions are stated on this page, because peers must match them exactly.
+
+## For AI agents and coding assistants
+
+Use these public files instead of scraping the pages above. Some are on `develop` until the next release, as marked.
+
+| What you need | Where |
+| --- | --- |
+| A summary with install commands, the main API and the verified scope | [mistlib `llms.txt`](https://github.com/tik-choco-lab/mistlib/blob/develop/llms.txt) (`develop`), [mistlib-examples `llms.txt`](https://github.com/tik-choco-lab/mistlib-examples/blob/main/llms.txt) |
+| Step-by-step instructions for coding agents ([Agent Skills](https://agentskills.io/) format) | [mistlib `skills/`](https://github.com/tik-choco-lab/mistlib/tree/develop/skills) (`develop`): `mistlib-getting-started` (pin a version, first message between two peers) and `mistlib-unity` |
+| Which versions talk to each other, and what has been tested | [mistlib COMPATIBILITY.md](https://github.com/tik-choco-lab/mistlib/blob/develop/COMPATIBILITY.md) and [CONNECTIVITY.md](https://github.com/tik-choco-lab/mistlib/blob/develop/CONNECTIVITY.md) (`develop`) |
+| Check a first exchange without a person clicking through the UI | `just peer-eval` in [mistlib-examples](https://github.com/tik-choco-lab/mistlib-examples/blob/develop/COMPATIBILITY.md#loopback-evaluation-first-connection-messages-and-reconnection) (`develop`): two peers (headless Chromium or native via Python) connect, exchange messages and reconnect over loopback |
+| Call a browser app's functions from an MCP client | Run [`mistl mcp`](https://github.com/tik-choco/mistl/blob/main/docs/mcp.md) as a stdio MCP server. The app publishes tools with [mistlib-mcp](https://github.com/tik-choco-lab/mistlib-mcp). Pairing needs a one-time code, and the default grant is read-only |
+| Operate MISTL from scripts | The [`mistl` CLI](https://github.com/tik-choco/mistl/blob/main/docs/cli.md). For machine-readable status: `mistl mcp status --json`, `mistl nostr status --json`, `mistl escrow status-json` |
+
+Rules agents should follow: pin exact versions (never `@latest` or an unversioned CDN URL), use the same engine version on every peer, and do not report the loopback results above as real-network or Unity results.
+
 ## What has been tested
 
 All connection measurements so far ran **on one Linux computer over loopback**: a local Nostr relay, no STUN or TURN, Chromium only. They show how the library itself behaves, not how it behaves across the internet.
@@ -71,6 +106,26 @@ Research behind it: position-based peer selection ([location-sync, 2022](https:/
 
 選び方：ブラウザなら mistlib-examples の Web ラッパーか [mistlib](https://github.com/tik-choco-lab/mistlib)、ネイティブアプリなら mistlib のネイティブビルド、Unity 6 なら [mistlib-unity](https://github.com/tik-choco-lab/mistlib-unity)（試験版、エンジン 0.7.1。0.8 ベータのチュートリアルとつなぐには mistlib-examples の Unity ラッパー）、Python なら [mistlib-examples](https://github.com/tik-choco-lab/mistlib-examples) のラッパーを使います。
 
+### 製品の関係
+
+すべて MistLib エンジンの上で動きます。ブラウザのアプリは Web ラッパーか mistseed を通して、[MISTL](https://github.com/tik-choco/mistl) デーモンはネイティブ版を内蔵して使います。各製品の役割、依存先、用途、配布方法は英語の[製品の関係表](#how-the-projects-fit-together)にまとめています。
+
+- **エンジンと導入**: [mistlib](https://github.com/tik-choco-lab/mistlib)（エンジン）、[mistlib-examples](https://github.com/tik-choco-lab/mistlib-examples)（Web・Python・Unity ラッパー、チュートリアル、デモ）、[mistlib-unity](https://github.com/tik-choco-lab/mistlib-unity)（Unity 専用の試験版）
+- **アプリの土台と機能**: [mistseed](https://github.com/tik-choco/mistseed)（共有ノードと DID）、[mistai](https://github.com/tik-choco-lab/mistai)（AI モデルの共有）、[mistvault](https://github.com/tik-choco-lab/mistvault)（暗号化した分散保管）、[mistsign](https://github.com/tik-choco-lab/mistsign)（電子署名と合意）、[protocol](https://github.com/tik-choco-lab/protocol)（アプリ間のデータ契約）
+- **AI エージェントとの接続**: [mistlib-mcp](https://github.com/tik-choco-lab/mistlib-mcp)（ブラウザアプリの機能を MCP ツールとして公開）と [MISTL](https://github.com/tik-choco/mistl)（CLI と MCP ゲートウェイ）
+
+npm パッケージの現在の版は `npm view @tik-choco/<名前> dist-tags` で確かめてください。このページに書く版は、ピア間で一致が必要な mistlib エンジンの版だけです。
+
+### AI エージェント向けの資料
+
+- 要約（導入コマンド、主な API、検証済みの範囲）: [mistlib の `llms.txt`](https://github.com/tik-choco-lab/mistlib/blob/develop/llms.txt)（`develop`）、[mistlib-examples の `llms.txt`](https://github.com/tik-choco-lab/mistlib-examples/blob/main/llms.txt)
+- コーディングエージェント向けの手順（Agent Skills）: [mistlib の `skills/`](https://github.com/tik-choco-lab/mistlib/tree/develop/skills)（`develop`）
+- UI を操作しない動作確認: mistlib-examples の `just peer-eval`（`develop`）
+- MCP クライアントからブラウザアプリの機能を呼ぶ: [`mistl mcp`](https://github.com/tik-choco/mistl/blob/main/docs/mcp.md)（stdio）。既定は読み取り専用で、ペアリングに 1 回限りのコードが要ります
+- スクリプトから MISTL を操作する: [`mistl` CLI](https://github.com/tik-choco/mistl/blob/main/docs/cli.md)
+
+版は必ず固定し、すべてのピアで同じエンジン版を使ってください。ループバックの結果を実ネットワークや Unity での結果として扱わないでください。
+
 ### 確認済みの範囲
 
 接続の計測は、ここまで **すべて 1 台の Linux PC 内のループバック**で行いました（ローカルの Nostr リレー、STUN・TURN なし、ブラウザは Chromium のみ）。ライブラリ自体の振る舞いを示すもので、インターネット越しの結果ではありません。（2026-12-10）
@@ -103,6 +158,26 @@ Research behind it: position-based peer selection ([location-sync, 2022](https:/
 教程、演示和示例使用测试版引擎 `0.8.0-beta.6`；npm 稳定版为 `0.7.3`。不同版本的对等节点之间无法通信。
 
 如何选择：浏览器使用 mistlib-examples 的 Web 封装或 [mistlib](https://github.com/tik-choco-lab/mistlib)；原生应用使用 mistlib 的原生构建；Unity 6 使用 [mistlib-unity](https://github.com/tik-choco-lab/mistlib-unity)（实验版，引擎 0.7.1；要与 0.8 测试版教程互联，请使用 mistlib-examples 中的 Unity 封装）；Python 使用 [mistlib-examples](https://github.com/tik-choco-lab/mistlib-examples) 中的封装。
+
+### 各项目的关系
+
+所有项目都运行在 MistLib 引擎之上。浏览器应用通过 Web 封装或 mistseed 使用它，[MISTL](https://github.com/tik-choco/mistl) 守护进程内置原生版本。各项目的作用、依赖、用途和发布方式见英文的[项目关系表](#how-the-projects-fit-together)。
+
+- **引擎与接入**：[mistlib](https://github.com/tik-choco-lab/mistlib)（引擎）、[mistlib-examples](https://github.com/tik-choco-lab/mistlib-examples)（Web / Python / Unity 封装、教程、演示）、[mistlib-unity](https://github.com/tik-choco-lab/mistlib-unity)（仅限 Unity 的实验版）
+- **应用基础与功能**：[mistseed](https://github.com/tik-choco/mistseed)（共享节点与 DID）、[mistai](https://github.com/tik-choco-lab/mistai)（共享 AI 模型）、[mistvault](https://github.com/tik-choco-lab/mistvault)（加密的分布式存储）、[mistsign](https://github.com/tik-choco-lab/mistsign)（电子签名与协议）、[protocol](https://github.com/tik-choco-lab/protocol)（应用之间的数据约定）
+- **与 AI 智能体连接**：[mistlib-mcp](https://github.com/tik-choco-lab/mistlib-mcp)（将浏览器应用的功能发布为 MCP 工具）和 [MISTL](https://github.com/tik-choco/mistl)（CLI 与 MCP 网关）
+
+npm 包的当前版本请用 `npm view @tik-choco/<名称> dist-tags` 确认。本页只写出各节点之间必须一致的 mistlib 引擎版本。
+
+### 面向 AI 智能体的资料
+
+- 摘要（安装命令、主要 API、已验证范围）：[mistlib 的 `llms.txt`](https://github.com/tik-choco-lab/mistlib/blob/develop/llms.txt)（`develop`）、[mistlib-examples 的 `llms.txt`](https://github.com/tik-choco-lab/mistlib-examples/blob/main/llms.txt)
+- 面向编程智能体的步骤（Agent Skills）：[mistlib 的 `skills/`](https://github.com/tik-choco-lab/mistlib/tree/develop/skills)（`develop`）
+- 不操作界面的连接检查：mistlib-examples 中的 `just peer-eval`（`develop`）
+- 从 MCP 客户端调用浏览器应用的功能：[`mistl mcp`](https://github.com/tik-choco/mistl/blob/main/docs/mcp.md)（stdio）。默认只读，配对需要一次性代码
+- 用脚本操作 MISTL：[`mistl` CLI](https://github.com/tik-choco/mistl/blob/main/docs/cli.md)
+
+请固定版本，并让所有节点使用同一引擎版本。不要把回环测试的结果当作真实网络或 Unity 中的结果。
 
 ### 已验证的范围
 
