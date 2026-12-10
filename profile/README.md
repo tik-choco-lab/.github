@@ -10,9 +10,9 @@
 統一的なプロトコルの確立を通じて相互運用性を促進する。
 
 # 採用サービス
-[零界オンライン Rinkai Online](https://tik-choco.github.io/tc-website/)
+[零界オンライン Linkai Online](https://www.tik-choco.com/linkai/)
 
-分散型ネットワークライブラリ[MistNet](https://github.com/tik-choco-lab/mistnet)を用いて作られたゲームです。
+分散型ネットワークライブラリ[mistlib](https://github.com/tik-choco-lab/mistlib)を用いて作られたゲームです。
 
 # 分散型元宇宙项目
 本项目的目的是确立元宇宙所需的协议，并通过提高互操作性来实现这一目标。
